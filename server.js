@@ -35,11 +35,10 @@ function validState(s) {
   const ids = new Set();
   return s.rounds.every(r => {
     if (!r || typeof r.id !== 'string' || !r.id || r.id.length > 100 || ids.has(r.id) ||
-        !['rt', 'mk'].includes(r.game) || !Array.isArray(r.teams) || r.teams.length < 2 || r.teams.length > 4 ||
+        !['rt', 'mk'].includes(r.game) || !Array.isArray(r.teams) || r.teams.length !== 4 ||
         r.teams.some(t => !Number.isInteger(t) || t < 0 || t > 3) || new Set(r.teams).size !== r.teams.length) return false;
     ids.add(r.id);
-    return r.game === 'mk' || (r.teams.length === 2 && Array.isArray(r.scores) && r.scores.length === 2 &&
-      r.scores.every(n => Number.isInteger(n) && n >= 0 && n <= 999));
+    return r.scores === undefined;
   });
 }
 const roundWrite = db.prepare('INSERT INTO rounds (id,game,teams,scores) VALUES (?,?,?,?)');
@@ -47,7 +46,7 @@ const save = db.transaction(s => {
   if (revision() !== s.revision) return null;
   s.names.forEach((name, id) => teamWrite.run(id, name.trim()));
   db.prepare('DELETE FROM rounds').run();
-  s.rounds.forEach(r => roundWrite.run(r.id, r.game, JSON.stringify(r.teams), r.game === 'rt' ? JSON.stringify(r.scores) : null));
+  s.rounds.forEach(r => roundWrite.run(r.id, r.game, JSON.stringify(r.teams), null));
   db.prepare('UPDATE metadata SET revision=revision+1 WHERE id=1').run();
   return revision();
 });

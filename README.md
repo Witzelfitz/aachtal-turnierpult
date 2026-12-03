@@ -1,6 +1,6 @@
 # Aachtal Turnierpult
 
-Retimed-Duelle und Mario-Kart-Platzierungen für vier Teams, plus Zeitplan und Regie für den 3. Dezember 2026. Der Regie-Tab folgt dem bereitgestellten PDF (13:30–16:30, sechs Runden, Stationen und Schlussfragen).
+Retimed- und Mario-Kart-Runden mit allen vier Teams gleichzeitig, plus Zeitplan und Regie für den 3. Dezember 2026. Der Regie-Tab folgt dem bereitgestellten PDF (13:30–16:30, sechs Runden, Stationen und Schlussfragen).
 
 ## Start
 
@@ -11,6 +11,8 @@ SQLite liegt in `data/aachtal.sqlite`; `DATA_DIR` überschreibt den Datenordner.
 `npm test` prüft beide Spielarten, Teamnamen, Bearbeiten, Serverneustart sowie den Schutz gegen ungültige und veraltete Schreibvorgänge.
 
 ## Bedienung
+
+In beiden Spielen alle vier Teams in Platzierungsreihenfolge antippen. Platz 1 erhält 5 Punkte, Platz 2 erhält 3, Platz 3 erhält 2 und Platz 4 erhält 1 Punkt. Die Rangliste addiert die Gesamtpunkte. Jede Runde muss alle vier Teams genau einmal enthalten.
 
 Teamnamen und Ergebnisse werden gemeinsam auf dem Server gespeichert. Nach einem Gerätewechsel neu laden. Ältere Browserstände werden beim Speichern abgewiesen; neu laden, bevor weiter eingetragen wird. Bei Serverfehlern erscheint eine Meldung, nicht eine falsche Speicherbestätigung.
 

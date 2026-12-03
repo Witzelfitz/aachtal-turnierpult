@@ -25,7 +25,7 @@ test('SQLite persists names and both games across restart; invalid or stale writ
     assert.equal((await fetch(base+'/health')).status,200);
     const initial=await get();
     const state={...initial,names:['Rot','Blau','Grün','Gelb'],rounds:[
-      {id:'duel',game:'rt',teams:[0,1],scores:[3,1]},
+      {id:'retimed',game:'rt',teams:[0,1,2,3]},
       {id:'kart',game:'mk',teams:[2,0,3,1]}
     ]};
     const written=await post(state);assert.equal(written.status,200);
@@ -34,8 +34,14 @@ test('SQLite persists names and both games across restart; invalid or stale writ
     const stale=await post(initial);assert.equal(stale.status,409);
     const invalid=await post({...state,names:['Oops','Blau','Grün','Gelb'],rounds:[...state.rounds,{id:'bad',game:'rt',teams:[0,0],scores:[1,1]}]});
     assert.equal(invalid.status,400);assert.deepEqual(await get(),state);
+    for (const game of ['rt','mk']) {
+      for (const teams of [[0,1],[0,1,2],[0,1,2,2]]) {
+        const bad=await post({...state,rounds:[{id:'bad',game,teams}]});
+        assert.equal(bad.status,400);assert.deepEqual(await get(),state);
+      }
+    }
     await stop();await start();assert.deepEqual(await get(),state);
-    const edited={...state,rounds:[{...state.rounds[0],scores:[1,5]},state.rounds[1]]};
+    const edited={...state,rounds:[{...state.rounds[0],teams:[3,1,0,2]},state.rounds[1]]};
     const edit=await post(edited);assert.equal(edit.status,200);
     assert.deepEqual((await get()).rounds,edited.rounds);
   } finally {if(child)await stop();await fs.rm(dir,{recursive:true,force:true});}

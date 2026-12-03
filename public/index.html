@@ -97,15 +97,8 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
           <button class="mode" id="mk" aria-pressed="false">Mario Kart</button>
         </div>
         <form id="result">
-          <div id="duel">
-            <div class="fields">
-              <div><label>Team 1<select id="left"></select></label><label class="score"><span class="meta">Rundenergebnis</span><input id="leftScore" type="number" step="1" min="0" max="999" required inputmode="numeric" placeholder="0"></label></div>
-              <div><label>Team 2<select id="right"></select></label><label class="score"><span class="meta">Rundenergebnis</span><input id="rightScore" type="number" step="1" min="0" max="999" required inputmode="numeric" placeholder="0"></label></div>
-            </div>
-            <p class="hint">Eine Runde pro Duell. Sieg 3 Punkte, Unentschieden je 1 Punkt.</p>
-          </div>
-          <div id="kart" hidden>
-            <p class="hint">Tippe die teilnehmenden Teams in der Zielreihenfolge an. Das erste Team gewinnt.</p>
+          <div id="placements">
+            <p class="hint">Alle vier Teams spielen gleichzeitig. Tippe sie in der Reihenfolge ihrer Platzierung an: zuerst das beste Team, zuletzt das vierte.</p>
             <div class="choices" id="choices"></div>
             <ol class="places" id="places"></ol>
             <p class="hint" id="kartRule"></p>
@@ -122,7 +115,7 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
           <button class="sub" id="rename">Teams benennen</button>
         </div>
         <div id="ranking" class="ranking"></div>
-        <p class="info">Rang nach Ø Punkten pro Einsatz. Bei gleichem Schnitt teilen sich Teams den Rang.</p>
+        <p class="info">Rang nach Gesamtpunkten. Pro Runde: 1. Platz 5 · 2. Platz 3 · 3. Platz 2 · 4. Platz 1 Punkt. Bei Punktgleichheit wird der Rang geteilt.</p>
       </section>
     </div>
 
@@ -131,7 +124,7 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
         <h2>Spielverlauf</h2>
         <span class="meta" id="count"></span>
       </div>
-      <p class="muted" id="empty">Hier erscheinen eure gespielten Duelle und Rennen.</p>
+      <p class="muted" id="empty">Hier erscheinen eure Vier-Team-Runden und Rennen.</p>
       <ul id="history"></ul>
     </section>
   </div>
@@ -165,8 +158,8 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
             </tr>
             <tr>
               <td><span class="badge-time">13:47–13:50</span></td>
-              <td><strong>Erklärung Rotation</strong></td>
-              <td>Stationen, Rollen (Spielen, Beobachten, Wechsel) &amp; Ablauf erläutern.</td>
+              <td><strong>Erklärung Turnier</strong></td>
+              <td>Alle vier Teams spielen gleichzeitig. Je eine Person pro Team spielt; nach jeder Kurzrunde wechseln. Platzierungen und Punkte erklären.</td>
             </tr>
             <tr>
               <td><span class="badge-time">13:50–14:44</span></td>
@@ -181,7 +174,7 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
             <tr>
               <td><span class="badge-time">14:59–15:53</span></td>
               <td><strong>Runden 4 bis 6</strong></td>
-              <td>Gleicher Rhythmus wie Runden 1–3. Alle Paarungen abschliessen.</td>
+              <td>Gleicher Rhythmus wie Runden 1–3. Alle vier Teams spielen jede Runde gemeinsam.</td>
             </tr>
             <tr>
               <td><span class="badge-time">15:53–16:13</span></td>
@@ -200,66 +193,52 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
 
     <!-- 2. Rotationsplan -->
     <section class="panel">
-      <h2>Rotationsplan &amp; Paarungen</h2>
-      <p class="hint">18-Minuten-Rhythmus: 13 Min Spiel · 3 Min Reflexion · 2 Min Wechsel | Punkte: Sieg 3, Remis 1, Niederlage 0</p>
+      <h2>Spielplan · alle vier Teams</h2>
+      <p class="hint">18-Minuten-Rhythmus: 13 Min Spiel · 3 Min Reflexion · 2 Min Wechsel. In jeder Runde spielen alle vier Teams gleichzeitig. Punkte: 5 / 3 / 2 / 1 nach Platzierung.</p>
       <div class="table-wrap">
         <table class="regie-table">
           <thead>
             <tr>
               <th style="width:80px">Runde</th>
               <th style="width:120px">Zeit</th>
-              <th>Switch (Retimed)</th>
-              <th>PlayStation (Worms)</th>
-              <th>VR / Laptop (Hades II)</th>
+              <th>Switch · Retimed</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Runde 1</strong></td>
               <td><span class="badge-time">13:50–14:08</span></td>
-              <td><strong style="color:#6743ad">Team A vs. Team B</strong></td>
-              <td>Team D</td>
-              <td>Team C</td>
+              <td><strong>Alle vier Teams gleichzeitig</strong> · Spielende nach jeder Kurzrunde wechseln</td>
             </tr>
             <tr>
               <td><strong>Runde 2</strong></td>
               <td><span class="badge-time">14:08–14:26</span></td>
-              <td><strong style="color:#6743ad">Team C vs. Team D</strong></td>
-              <td>Team A</td>
-              <td>Team B</td>
+              <td><strong>Alle vier Teams gleichzeitig</strong> · Spielende nach jeder Kurzrunde wechseln</td>
             </tr>
             <tr>
               <td><strong>Runde 3</strong></td>
               <td><span class="badge-time">14:26–14:44</span></td>
-              <td><strong style="color:#6743ad">Team A vs. Team C</strong></td>
-              <td>Team B</td>
-              <td>Team D</td>
+              <td><strong>Alle vier Teams gleichzeitig</strong> · Spielende nach jeder Kurzrunde wechseln</td>
             </tr>
             <tr style="background:#f4f4f0">
               <td><strong>Pause</strong></td>
               <td><span class="badge-time">14:44–14:59</span></td>
-              <td colspan="3"><em>Pause für alle Teams</em></td>
+              <td colspan="1"><em>Pause für alle Teams</em></td>
             </tr>
             <tr>
               <td><strong>Runde 4</strong></td>
               <td><span class="badge-time">14:59–15:17</span></td>
-              <td><strong style="color:#6743ad">Team B vs. Team D</strong></td>
-              <td>Team C</td>
-              <td>Team A</td>
+              <td><strong>Alle vier Teams gleichzeitig</strong> · Spielende nach jeder Kurzrunde wechseln</td>
             </tr>
             <tr>
               <td><strong>Runde 5</strong></td>
               <td><span class="badge-time">15:17–15:35</span></td>
-              <td><strong style="color:#6743ad">Team A vs. Team D</strong></td>
-              <td>Team B</td>
-              <td>Team C</td>
+              <td><strong>Alle vier Teams gleichzeitig</strong> · Spielende nach jeder Kurzrunde wechseln</td>
             </tr>
             <tr>
               <td><strong>Runde 6</strong></td>
               <td><span class="badge-time">15:35–15:53</span></td>
-              <td><strong style="color:#6743ad">Team B vs. Team C</strong></td>
-              <td>Team A</td>
-              <td>Team D</td>
+              <td><strong>Alle vier Teams gleichzeitig</strong> · Spielende nach jeder Kurzrunde wechseln</td>
             </tr>
           </tbody>
         </table>
@@ -268,11 +247,12 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
 
     <!-- 3. Stationen & Reflexion -->
     <section class="panel">
-      <h2>Stationen &amp; Reflexionsfragen</h2>
+      <h2>Spiele &amp; Reflexionsfragen</h2>
+      <p class="hint">Retimed und Mario Kart: alle vier Teams gleichzeitig, Platzierungen im Turnierpult erfassen. Worms und VR/Laptop bleiben optionale Zusatzangebote ausserhalb der Ligawertung.</p>
       <div class="station-grid">
         <div class="station-card">
           <h3>🎮 Station Switch (Retimed)</h3>
-          <p>Je eine Person pro Team spielt. Nach jeder Kurzrunde beide wechseln. Abgeschlossene Siege als Striche zählen und beim Signal ins Turnierpult eintragen.</p>
+          <p>Je eine Person pro Team spielt. Alle vier spielen gleichzeitig. Nach jeder Kurzrunde wechseln. Die vier Teams nach Spielresultat auf die Plätze 1–4 einordnen und ins Turnierpult eintragen (5 / 3 / 2 / 1 Punkte).</p>
           <div class="q-box">Reflexion: „Was hat dir nach einem verlorenen Punkt geholfen?“</div>
         </div>
         <div class="station-card">
@@ -390,7 +370,6 @@ async function persist(){
 }
 
 function renderAll(){
-  options();
   setMode(mode);
   renderRanking();
   renderHistory();
@@ -398,21 +377,18 @@ function renderAll(){
 
 function element(tag,cls,value){const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node}
 function action(label,handler,cls){const b=element('button',cls,label);b.type='button';b.onclick=handler;return b}
-function points(r){
-  if(r.game==='mk')return r.teams.map((_,i)=>3*(r.teams.length-1-i)/(r.teams.length-1));
-  return r.scores.map((n,i)=>n===r.scores[1-i]?1:n>r.scores[1-i]?3:0)
-}
+function points(r){return r.teams.map((_,i)=>[5,3,2,1][i])}
 const fmt=n=>n.toLocaleString('de-CH',{maximumFractionDigits:2});
 
 function renderRanking(){
   const rows=state.names.map((name,id)=>({id,name,total:0,n:0}));
   state.rounds.forEach(r=>points(r).forEach((p,i)=>{rows[r.teams[i]].total+=p;rows[r.teams[i]].n++}));
-  const avg=r=>r.n?r.total/r.n:-1; rows.sort((a,b)=>avg(b)-avg(a)||a.id-b.id);
+  rows.sort((a,b)=>b.total-a.total||a.id-b.id);
   let last=-2,rank=0;
   $('ranking').replaceChildren(...rows.map((r,i)=>{
-    if(avg(r)!==last)rank=i+1;last=avg(r);
-    const row=element('div','teamrow'), name=element('div','name',r.name),number=element('div','number',r.n?fmt(avg(r)):'–');
-    name.append(element('small','',r.n+' '+(r.n===1?'Einsatz':'Einsätze')+' · '+fmt(r.total)+' Pkt.'));number.append(element('small','',' Ø'));
+    if(r.total!==last)rank=i+1;last=r.total;
+    const row=element('div','teamrow'), name=element('div','name',r.name),number=element('div','number',r.n?fmt(r.total):'–');
+    name.append(element('small','',r.n+' '+(r.n===1?'Einsatz':'Einsätze')));number.append(element('small','',' Pkt.'));
     row.append(element('div','rank',r.n?rank+'.':'–'),element('div','tile t'+letters[r.id].toLowerCase(),letters[r.id]),name,number);return row
   }));
 }
@@ -422,36 +398,30 @@ function renderHistory(){
   $('history').replaceChildren(...[...state.rounds].reverse().map(r=>{
     const line=element('li'),summary=element('span');
     const title=r.game==='rt'?'Retimed':'Mario Kart';
-    const result=r.game==='rt'?state.names[r.teams[0]]+' '+r.scores.join(' : ')+' '+state.names[r.teams[1]]:r.teams.map((id,i)=>(i+1)+'. '+state.names[id]).join(' · ');
+    const result=r.teams.map((id,i)=>(i+1)+'. '+state.names[id]+' ('+points(r)[i]+' Pkt.)').join(' · ');
     summary.append(element('strong','',title),document.createElement('br'),document.createTextNode(result));
     line.append(summary,action('Bearbeiten',()=>edit(r),'sub'));return line
   }));
 }
 
-function options(){
-  for(const [id,fallback] of [['left','0'],['right','1']]){
-    const sel=$(id),v=sel.value||fallback;sel.replaceChildren(...state.names.map((name,i)=>new Option(name,i)));sel.value=v
-  }
-}
-
 function kartFields(){
   $('choices').replaceChildren(...state.names.map((name,i)=>{const b=action(name,()=>{if(order.includes(i))order=order.filter(n=>n!==i);else order.push(i);$('error').textContent='';kartFields()},'pick');b.setAttribute('aria-pressed',String(order.includes(i)));return b}));
-  $('places').replaceChildren(...order.map((id,i)=>{const li=element('li');li.append(element('strong','',(i+1)+'.'),element('span','',state.names[id]));return li}));
-  $('kartRule').textContent=order.length>=2?'Punkte nach Platzierung: '+points({game:'mk',teams:order}).map(fmt).join(' / '):'Wähle zwei bis vier Teams.';
+  $('places').replaceChildren(...order.map((id,i)=>{const li=element('li');li.append(element('strong','',(i+1)+'.'),element('span','',state.names[id]+' · '+[5,3,2,1][i]+' Pkt.'));return li}));
+  $('kartRule').textContent='Punkte nach Platzierung: 5 / 3 / 2 / 1 · '+order.length+' von 4 Teams gewählt.';
 }
 
 function setMode(m){
-  mode=m;$('duel').hidden=m!=='rt';$('kart').hidden=m!=='mk';for(const id of ['leftScore','rightScore'])$(id).disabled=m!=='rt';
+  if(mode!==m)order=[];mode=m;
   ['rt','mk'].forEach(id=>$(id).setAttribute('aria-pressed',String(id===m)));$('error').textContent='';$('message').textContent='';kartFields()
 }
 
 function resetEditor(){
-  editing=null;$('editnote').hidden=true;$('rt').disabled=$('mk').disabled=false;order=[];$('leftScore').value=$('rightScore').value='';$('save').textContent='Ergebnis speichern';setMode(mode)
+  editing=null;$('editnote').hidden=true;$('rt').disabled=$('mk').disabled=false;order=[];$('save').textContent='Ergebnis speichern';setMode(mode)
 }
 
 function edit(r){
   editing=r.id;setMode(r.game);$('rt').disabled=r.game!=='rt';$('mk').disabled=r.game!=='mk';$('editnote').hidden=false;$('save').textContent='Änderung speichern';
-  if(mode==='rt'){[$('left').value,$('right').value]=r.teams;[$('leftScore').value,$('rightScore').value]=r.scores}else{order=r.teams.slice();kartFields()}
+  order=r.teams.slice();kartFields();
   $('entry').scrollIntoView({block:'start',behavior:'smooth'})
 }
 
@@ -459,9 +429,9 @@ $('cancelEdit').onclick=resetEditor;
 $('rt').onclick=()=>setMode('rt');$('mk').onclick=()=>setMode('mk');
 
 $('result').onsubmit=async e=>{
-  e.preventDefault();const teams=mode==='rt'?[+$('left').value,+$('right').value]:order.slice();
-  if(new Set(teams).size<2){$('error').textContent='Bitte zwei verschiedene Teams wählen.';return}
-  const r={id:editing||crypto.randomUUID(),game:mode,teams};if(mode==='rt')r.scores=[+$('leftScore').value,+$('rightScore').value];
+  e.preventDefault();const teams=order.slice();
+  if(teams.length!==4||new Set(teams).size!==4){$('error').textContent='Bitte alle vier Teams in der Reihenfolge ihrer Platzierung wählen.';return}
+  const r={id:editing||crypto.randomUUID(),game:mode,teams};
   const i=state.rounds.findIndex(x=>x.id===editing);if(i<0)state.rounds.push(r);else state.rounds[i]=r;
   $('save').disabled=true;
   try{await persist();resetEditor();renderRanking();renderHistory();$('message').textContent=offline?'Lokal gespeichert.':i<0?'Ergebnis eingetragen.':'Ergebnis aktualisiert.'}
@@ -479,7 +449,7 @@ $('teamform').onsubmit=async e=>{
   e.preventDefault();const names=[...$('namefields').querySelectorAll('input')].map(x=>x.value.trim());
   if(names.some(n=>!n)||new Set(names.map(n=>n.toLowerCase())).size!==4){$('nameError').textContent='Gib jedem Team einen eigenen Namen.';return}
   const previous=state.names;state.names=names;
-  try{await persist();$('names').close();options();kartFields();renderRanking();renderHistory()}
+  try{await persist();$('names').close();kartFields();renderRanking();renderHistory()}
   catch(error){state.names=previous;$('nameError').textContent=error.message}
 };
 
