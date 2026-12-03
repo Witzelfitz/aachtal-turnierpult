@@ -61,7 +61,7 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
 .questions-list{list-style:none;padding:0;margin:12px 0}.questions-list li{padding:10px 14px;background:#f8f8f5;border:1px solid #eaeae5;border-radius:10px;margin-bottom:8px;font-weight:600}
 
 @media(max-width:760px){
-  .grid{grid-template-columns:1fr}.bar,main{padding:0 15px}.bar{height:auto;padding-top:12px;padding-bottom:12px;flex-direction:column;gap:12px;align-items:stretch}
+  .grid{grid-template-columns:1fr}.bar,main{padding:0 15px}.bar{height:auto;padding-top:12px;padding-bottom:12px;flex-direction:column;gap:12px;align-items:stretch}.bar>.between{flex-direction:column;gap:12px}
   .tabs{justify-content:center}.station-grid{grid-template-columns:1fr}
   .hero{margin-top:16px;padding:20px}.panel{padding:18px}.hero:after{width:24%}.brand small{display:none}
 }
@@ -142,6 +142,7 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
     <section class="panel">
       <h2>Hauptzeitplan (13:30 – 16:30 Uhr)</h2>
       <p class="hint">Kreativraum, Fabrikstrasse 2, Ennetaach · 19 Schülerinnen &amp; Schüler</p>
+      <p class="hint">Zeitannahme 13:30–16:30 Uhr. Kalender bis 17:00 Uhr reserviert; Start, Ende und Pausen mit Christian abgleichen.</p>
       <div class="table-wrap">
         <table class="regie-table">
           <thead>
@@ -271,26 +272,28 @@ button.link{background:none;border:0;text-decoration:underline;padding:6px;color
       <div class="station-grid">
         <div class="station-card">
           <h3>🎮 Station Switch (Retimed)</h3>
-          <p>Wechsel nach jeder Kurzrunde. Ergebnisse werden ins Turnierpult eingetragen.</p>
+          <p>Je eine Person pro Team spielt. Nach jeder Kurzrunde beide wechseln. Abgeschlossene Siege als Striche zählen und beim Signal ins Turnierpult eintragen.</p>
           <div class="q-box">Reflexion: „Was hat dir nach einem verlorenen Punkt geholfen?“</div>
         </div>
         <div class="station-card">
           <h3>🎮 Station PlayStation (Worms)</h3>
-          <p>Pass-the-Controller nach jedem Zug. Ein Tipp vor dem Zug gestattet, Entscheidung liegt beim Spieler.</p>
+          <p>Controller nach jedem Zug weitergeben. Ein Tipp vor dem Zug, Entscheidung bei der spielenden Person. Beim zweiten Besuch ist Rocket League möglich.</p>
           <div class="q-box">Reflexion: „Welcher Tipp war hilfreich? Wann wurde es zu viel?“</div>
         </div>
         <div class="station-card">
           <h3>🥽 Station VR / Laptop (Hades II)</h3>
-          <p>1 Person mit Brille, 1 Person erklärt ruhig, Spielfläche freihalten. Wechsel alle 2 Min.</p>
+          <p>1 Person mit Brille, 1 Person erklärt ruhig, Spielfläche freihalten. Wechsel alle 2 Min.; eine erwachsene Person begleitet. Hades II am Laptop nur, wenn Alter und Schulabsprache passen.</p>
           <div class="q-box">Reflexion: „Wann wolltest du unbedingt weitermachen, und wann war es genug?“</div>
         </div>
         <div class="station-card">
           <h3>🏎️ Station Mario Kart / Mario Party</h3>
-          <p>1 neue Person pro Team/Rennen. Zuschauende geben konstruktives Feedback.</p>
+          <p>1 neue Person pro Team/Rennen. Zuschauende geben hilfreiche Tipps. Mario Party nur bei Restzeit; danach fragen: „Was war hier anders?“</p>
           <div class="q-box">Reflexion: „Wie haben andere reagiert, wenn jemand überholt wurde oder zurückfiel?“</div>
         </div>
       </div>
     </section>
+
+    <section class="panel"><h2>Wenn die Zeit knapp wird</h2><p class="hint">Mario Party weglassen, Mario Kart auf zwei Rennen kürzen. Bei spätem Start die sechs Spielphasen gleichmässig kürzen; Schlussfragen beibehalten.</p></section>
 
     <!-- 4. Drei Fragen zum Schluss -->
     <section class="panel">
@@ -312,6 +315,8 @@ const $=id=>document.getElementById(id);
 const template=document.documentElement.cloneNode(true);
 const letters=['A','B','C','D'], key='aachtal.switch.v1';
 const defaults=()=>({names:letters.map(l=>'Team '+l),rounds:[]});
+let remoteReady=false;
+const offline=location.protocol==='file:';
 let state=defaults(),mode='rt',order=[],editing=null;
 
 // Tab Switcher
@@ -328,12 +333,17 @@ $('tab-regie').onclick=()=>{
 
 // API / Database persistence
 async function readState(){
+  $('save').disabled=$('rename').disabled=true;
   try {
+    if(offline) throw new Error('Offline-Kopie');
     const res = await fetch('/api/state');
     if (res.ok) {
       const data = await res.json();
       if (data && data.names) {
         state = data;
+        remoteReady=true;
+        $('storage').textContent='';
+        $('save').disabled=$('rename').disabled=false;
         persistLocal();
         renderAll();
         return;
@@ -345,11 +355,13 @@ async function readState(){
   const backup=document.querySelector('meta[name=snapshot]').content;
   try{
     const saved=localStorage.getItem(key);
-    state = saved?JSON.parse(saved):backup?JSON.parse(backup):defaults();
+    state = backup?JSON.parse(backup):saved?JSON.parse(saved):defaults();
   }catch{
     $('storage').textContent='Browserspeicher nicht verfügbar.';
     state = backup?JSON.parse(backup):defaults();
   }
+  $('storage').textContent=offline?'Offline-Kopie: Änderungen bleiben nur in diesem Browser.':'Server nicht erreichbar. Angezeigt wird die lokale Kopie. Bitte vor dem Eintragen neu laden.';
+  $('save').disabled=$('rename').disabled=!offline;
   renderAll();
 }
 
@@ -359,14 +371,21 @@ function persistLocal(){
 
 async function persist(){
   persistLocal();
+  if(offline) return;
+  if(!remoteReady) throw new Error('Bitte neu laden, bevor du weitere Änderungen einträgst.');
   try {
-    await fetch('/api/state', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(state)
+    const response=await fetch('/api/state', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(state)
     });
-  } catch(e) {
-    console.warn('API persist failed', e);
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error || 'Server nicht erreichbar.');
+    state.revision=result.revision;
+    persistLocal();
+    $('storage').textContent='';
+  } catch(error) {
+    remoteReady=false;
+    $('storage').textContent='Nicht auf dem Server gespeichert. '+error.message+' Eine lokale Kopie ist vorhanden.';
+    throw error;
   }
 }
 
@@ -444,7 +463,10 @@ $('result').onsubmit=async e=>{
   if(new Set(teams).size<2){$('error').textContent='Bitte zwei verschiedene Teams wählen.';return}
   const r={id:editing||crypto.randomUUID(),game:mode,teams};if(mode==='rt')r.scores=[+$('leftScore').value,+$('rightScore').value];
   const i=state.rounds.findIndex(x=>x.id===editing);if(i<0)state.rounds.push(r);else state.rounds[i]=r;
-  await persist();resetEditor();renderRanking();renderHistory();$('message').textContent=i<0?'Ergebnis eingetragen.':'Ergebnis aktualisiert.'
+  $('save').disabled=true;
+  try{await persist();resetEditor();renderRanking();renderHistory();$('message').textContent=offline?'Lokal gespeichert.':i<0?'Ergebnis eingetragen.':'Ergebnis aktualisiert.'}
+  catch(error){$('error').textContent=error.message;renderRanking();renderHistory()}
+  finally{$('save').disabled=!offline&&!remoteReady}
 };
 
 $('rename').onclick=()=>{
@@ -456,7 +478,9 @@ $('close').onclick=()=>$('names').close();
 $('teamform').onsubmit=async e=>{
   e.preventDefault();const names=[...$('namefields').querySelectorAll('input')].map(x=>x.value.trim());
   if(names.some(n=>!n)||new Set(names.map(n=>n.toLowerCase())).size!==4){$('nameError').textContent='Gib jedem Team einen eigenen Namen.';return}
-  state.names=names;await persist();$('names').close();options();kartFields();renderRanking();renderHistory()
+  const previous=state.names;state.names=names;
+  try{await persist();$('names').close();options();kartFields();renderRanking();renderHistory()}
+  catch(error){state.names=previous;$('nameError').textContent=error.message}
 };
 
 $('offline').onclick=()=>{
