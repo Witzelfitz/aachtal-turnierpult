@@ -7,7 +7,7 @@ COPY . .
 
 FROM node:24-slim
 WORKDIR /app
-RUN apt-get update && apt-get install -y sqlite3 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends sqlite3 curl && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /app /app
 
 EXPOSE 3000
