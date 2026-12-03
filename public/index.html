@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1e222a"><meta name="snapshot" content=""><title>Turnierpult · Aachtal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f1ec;color:#232633;font:16px/1.45 "DM Sans",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7954d4;outline-offset:3px}button:disabled{opacity:.48;cursor:default}
+header{background:#20232c;color:white}
+.bar,main{max-width:1110px;margin:auto;padding:0 26px}
+.bar{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand,.actions,.modes,.between,.tabs{display:flex;align-items:center;gap:10px}
+.brand{font-weight:840;font-size:20px;letter-spacing:-.7px}
+.mark{background:#c6f56a;color:#1c2027;border-radius:9px;padding:4px 8px}
+.bar small{color:#b8bac4;font-size:14px}
+.ghost,.sub,.mode,.pick,.remove,.save,.nav-tab{border:1px solid #d3d4d0;border-radius:9px;font-weight:680;background:#fff;color:inherit;padding:9px 14px}
+.ghost{background:#323641;color:white;border-color:#535663;font-size:14px}
+.nav-tab{background:transparent;color:#b8bac4;border-color:transparent;font-size:15px;padding:8px 16px;border-radius:10px;transition:all .15s ease}
+.nav-tab:hover{color:#fff;background:#2d313d}
+.nav-tab.active{background:#c5f368;color:#1c2027;border-color:#c5f368}
+.hero{margin:24px 0 20px;padding:24px 28px;position:relative;overflow:hidden;border-radius:18px;background:#c5f368}
+.hero:after{content:"";position:absolute;inset:-140px -52px -120px auto;width:30%;background:repeating-conic-gradient(#272d3380 0 25%,transparent 0 50%) 0 0/44px 44px;transform:rotate(16deg);mask-image:linear-gradient(90deg,transparent,#000)}
+h1,h2,h3,p{margin:0}.hero h1{font-size:clamp(30px,4.5vw,52px);letter-spacing:-.06em;line-height:1.12}.hero p{margin-bottom:6px;font-size:15px;font-weight:650}
+.grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{padding:24px;background:#fff;border:1px solid #dadbd6;border-radius:16px;min-width:0;margin-bottom:20px}
+.between{justify-content:space-between}
+.panel h2,dialog h2{font-size:23px;letter-spacing:-.045em}
+.meta,.hint,.info{color:#5a5e68;font-size:14px}.hint{margin:10px 0 15px}
+.modes{background:#eeeef2;border-radius:10px;padding:4px;margin:18px 0 20px;gap:4px}.mode{flex:1;background:transparent;border:none}.mode[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #15182428}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:6px;font-size:14px;font-weight:650}
+input,select{min-width:0;width:100%;padding:10px 12px;border-radius:8px;border:1px solid #c4c6cb;background:white;color:#232633}
+select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,#424651 50%) calc(100% - 17px) 52%/5px 5px no-repeat,linear-gradient(135deg,#424651 50%,transparent 50%) calc(100% - 12px) 52%/5px 5px no-repeat}
+.score{margin-top:9px;font-size:20px;font-weight:750}
+.save{margin-top:14px;background:#6743ad;color:white;border:none;width:100%;padding:13px}
+.sub,.remove{font-size:14px}.sub{background:#f9f9f6}
+.ranking{display:grid;gap:0;margin:10px 0}
+.teamrow{display:grid;grid-template-columns:22px 36px minmax(0,1fr) auto;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid #eaeae5}
+.rank{font:700 15px monospace;color:#575a65}
+.tile{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;font-weight:850;color:#282631}
+.ta{background:#d3bef2}.tb{background:#b3dbf3}.tc{background:#ffca95}.td{background:#c1e785}
+.name,.number{font-weight:760;overflow-wrap:anywhere}.name small{display:block;font-size:13px;color:#656872;font-weight:450}.number{font-size:22px;font-variant-numeric:tabular-nums}.number small{font-size:12px;font-weight:600}
+.history{margin:18px 0 35px}.history ul{list-style:none;padding:0;margin:8px 0 0}.history li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e5e6e2}.history li span{overflow-wrap:anywhere}
+.muted{padding:12px 0 2px;color:#626673}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.pick{font-size:14px}.pick[aria-pressed=true]{background:#eee7fa;border-color:#9676c7}
+.places{margin:14px 0 0;padding:0;list-style:none}.places li{padding:6px 0;border-top:1px solid #ecece6;display:flex;gap:10px;align-items:center}.places li strong{min-width:22px}
+.actions{flex-wrap:wrap}.remove{margin-left:auto;padding:4px 10px}
+.err{color:#943141;font-size:14px;margin-top:8px}.msg{color:#375c38;font-size:14px;margin-top:7px}.msg:empty,.err:empty{display:none}
+dialog{width:min(440px,92vw);border:0;border-radius:18px;color:inherit;padding:26px;box-shadow:0 12px 50px #0002}dialog::backdrop{background:#20232cb8}dialog label{margin:12px 0}
+button.link{background:none;border:0;text-decoration:underline;padding:6px;color:#59418a;font-size:14px}.compact{margin:0}
+.editnote{display:flex;align-items:center;justify-content:space-between;background:#f2eafb;padding:6px 10px;border-radius:8px;margin-top:12px;font-size:14px}
+.storage{margin:8px 0;color:#933c22}[hidden]{display:none!important}
+
+/* Regieplan Styling */
+.table-wrap{overflow-x:auto;margin:14px 0}
+.regie-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+.regie-table th,.regie-table td{padding:10px 12px;border-bottom:1px solid #eaeae5;vertical-align:top}
+.regie-table th{background:#f8f8f5;font-weight:750;color:#333642}
+.regie-table tr:hover td{background:#fafaf8}
+.badge-time{font-weight:700;font-family:monospace;background:#eeeef4;padding:3px 7px;border-radius:6px;color:#333}
+.station-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.station-card{padding:16px;background:#f9f9f6;border-radius:12px;border:1px solid #e3e4df}
+.station-card h3{font-size:16px;margin-bottom:6px;color:#282a35}
+.station-card p{font-size:14px;color:#535661;margin-bottom:8px}
+.q-box{background:#eee7fa;border-left:4px solid #7954d4;padding:10px 12px;border-radius:4px 8px 8px 4px;font-size:13.5px;color:#37245c;font-weight:600}
+.questions-list{list-style:none;padding:0;margin:12px 0}.questions-list li{padding:10px 14px;background:#f8f8f5;border:1px solid #eaeae5;border-radius:10px;margin-bottom:8px;font-weight:600}
+
+@media(max-width:760px){
+  .grid{grid-template-columns:1fr}.bar,main{padding:0 15px}.bar{height:auto;padding-top:12px;padding-bottom:12px;flex-direction:column;gap:12px;align-items:stretch}
+  .tabs{justify-content:center}.station-grid{grid-template-columns:1fr}
+  .hero{margin-top:16px;padding:20px}.panel{padding:18px}.hero:after{width:24%}.brand small{display:none}
+}
+</style></head><body>
+<header>
+  <div class="bar">
+    <div class="between">
+      <div class="brand"><span class="mark" aria-hidden="true">▦</span> Turnierpult <small>/ Aachtal</small></div>
+      <nav class="tabs" aria-label="Hauptnavigation">
+        <button class="nav-tab active" id="tab-pult">Turnierpult</button>
+        <button class="nav-tab" id="tab-regie">Zeitplan &amp; Regie</button>
+      </nav>
+    </div>
+    <button class="ghost" id="offline">Offline-Kopie laden</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <p>Schule Aachtal · Gaming-Vertiefung (Klassen C &amp; D)</p>
+    <h1 id="hero-title">Switch-Turnier</h1>
+  </div>
+  <p class="storage" id="storage" role="alert"></p>
+
+  <!-- TAB 1: TURNIERPULT -->
+  <div id="view-pult">
+    <div class="grid">
+      <section class="panel" id="entry">
+        <h2>Ergebnis eintragen</h2>
+        <div class="editnote" id="editnote" hidden>Ergebnis bearbeiten <button class="link" id="cancelEdit">Abbrechen</button></div>
+        <div class="modes" aria-label="Spiel wählen">
+          <button class="mode" id="rt" aria-pressed="true">Retimed</button>
+          <button class="mode" id="mk" aria-pressed="false">Mario Kart</button>
+        </div>
+        <form id="result">
+          <div id="duel">
+            <div class="fields">
+              <div><label>Team 1<select id="left"></select></label><label class="score"><span class="meta">Rundenergebnis</span><input id="leftScore" type="number" step="1" min="0" max="999" required inputmode="numeric" placeholder="0"></label></div>
+              <div><label>Team 2<select id="right"></select></label><label class="score"><span class="meta">Rundenergebnis</span><input id="rightScore" type="number" step="1" min="0" max="999" required inputmode="numeric" placeholder="0"></label></div>
+            </div>
+            <p class="hint">Eine Runde pro Duell. Sieg 3 Punkte, Unentschieden je 1 Punkt.</p>
+          </div>
+          <div id="kart" hidden>
+            <p class="hint">Tippe die teilnehmenden Teams in der Zielreihenfolge an. Das erste Team gewinnt.</p>
+            <div class="choices" id="choices"></div>
+            <ol class="places" id="places"></ol>
+            <p class="hint" id="kartRule"></p>
+          </div>
+          <button class="save" id="save">Ergebnis speichern</button>
+          <p class="err" id="error" role="alert"></p>
+          <p class="msg" id="message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="between">
+          <h2>Rangliste</h2>
+          <button class="sub" id="rename">Teams benennen</button>
+        </div>
+        <div id="ranking" class="ranking"></div>
+        <p class="info">Rang nach Ø Punkten pro Einsatz. Bei gleichem Schnitt teilen sich Teams den Rang.</p>
+      </section>
+    </div>
+
+    <section class="panel history">
+      <div class="between">
+        <h2>Spielverlauf</h2>
+        <span class="meta" id="count"></span>
+      </div>
+      <p class="muted" id="empty">Hier erscheinen eure gespielten Duelle und Rennen.</p>
+      <ul id="history"></ul>
+    </section>
+  </div>
+
+  <!-- TAB 2: ZEITPLAN & REGIE -->
+  <div id="view-regie" hidden>
+    <!-- 1. Hauptzeitplan -->
+    <section class="panel">
+      <h2>Hauptzeitplan (13:30 – 16:30 Uhr)</h2>
+      <p class="hint">Kreativraum, Fabrikstrasse 2, Ennetaach · 19 Schülerinnen &amp; Schüler</p>
+      <div class="table-wrap">
+        <table class="regie-table">
+          <thead>
+            <tr>
+              <th style="width:120px">Zeit</th>
+              <th style="width:180px">Aktivität</th>
+              <th>Beschreibung / Ziel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-time">13:30–13:35</span></td>
+              <td><strong>Ankommen</strong></td>
+              <td>Teams bilden (A, B, C = 5 Personen, D = 4 Personen). Motto &amp; Ziel vorstellen.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-time">13:35–13:47</span></td>
+              <td><strong>Mini-Poster</strong></td>
+              <td>8 Min: Rückblick auf die letzte Session gestalten (2 Erinnerungen, 1 Gaming-Szene). 1 Min Präsentation pro Team.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-time">13:47–13:50</span></td>
+              <td><strong>Erklärung Rotation</strong></td>
+              <td>Stationen, Rollen (Spielen, Beobachten, Wechsel) &amp; Ablauf erläutern.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-time">13:50–14:44</span></td>
+              <td><strong>Runden 1 bis 3</strong></td>
+              <td>3 Runden à 18 Min (13 Min Spiel, 3 Min Reflexion, 2 Min Wechsel). Signalsystem beachten.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-time">14:44–14:59</span></td>
+              <td><strong>Pause (15 Min)</strong></td>
+              <td>Geräte beiseite, Trinken, Durchatmen. Zwischenstand prüfen.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-time">14:59–15:53</span></td>
+              <td><strong>Runden 4 bis 6</strong></td>
+              <td>Gleicher Rhythmus wie Runden 1–3. Alle Paarungen abschliessen.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-time">15:53–16:13</span></td>
+              <td><strong>Mario Kart for All</strong></td>
+              <td>1 neue Person pro Team/Rennen (max 5 Starts). Kurze Strecke. Publikum unterstützt mit Tipps.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-time">16:13–16:30</span></td>
+              <td><strong>Abschlusskreis</strong></td>
+              <td>Heutiges Bild auf Team-Poster ergänzen (3 Min), Reflexion (8 Min), „Wenn..., dann...“-Satz schreiben (6 Min).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Rotationsplan -->
+    <section class="panel">
+      <h2>Rotationsplan &amp; Paarungen</h2>
+      <p class="hint">18-Minuten-Rhythmus: 13 Min Spiel · 3 Min Reflexion · 2 Min Wechsel | Punkte: Sieg 3, Remis 1, Niederlage 0</p>
+      <div class="table-wrap">
+        <table class="regie-table">
+          <thead>
+            <tr>
+              <th style="width:80px">Runde</th>
+              <th style="width:120px">Zeit</th>
+              <th>Switch (Retimed)</th>
+              <th>PlayStation (Worms)</th>
+              <th>VR / Laptop (Hades II)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Runde 1</strong></td>
+              <td><span class="badge-time">13:50–14:08</span></td>
+              <td><strong style="color:#6743ad">Team A vs. Team B</strong></td>
+              <td>Team D</td>
+              <td>Team C</td>
+            </tr>
+            <tr>
+              <td><strong>Runde 2</strong></td>
+              <td><span class="badge-time">14:08–14:26</span></td>
+              <td><strong style="color:#6743ad">Team C vs. Team D</strong></td>
+              <td>Team A</td>
+              <td>Team B</td>
+            </tr>
+            <tr>
+              <td><strong>Runde 3</strong></td>
+              <td><span class="badge-time">14:26–14:44</span></td>
+              <td><strong style="color:#6743ad">Team A vs. Team C</strong></td>
+              <td>Team B</td>
+              <td>Team D</td>
+            </tr>
+            <tr style="background:#f4f4f0">
+              <td><strong>Pause</strong></td>
+              <td><span class="badge-time">14:44–14:59</span></td>
+              <td colspan="3"><em>Pause für alle Teams</em></td>
+            </tr>
+            <tr>
+              <td><strong>Runde 4</strong></td>
+              <td><span class="badge-time">14:59–15:17</span></td>
+              <td><strong style="color:#6743ad">Team B vs. Team D</strong></td>
+              <td>Team C</td>
+              <td>Team A</td>
+            </tr>
+            <tr>
+              <td><strong>Runde 5</strong></td>
+              <td><span class="badge-time">15:17–15:35</span></td>
+              <td><strong style="color:#6743ad">Team A vs. Team D</strong></td>
+              <td>Team B</td>
+              <td>Team C</td>
+            </tr>
+            <tr>
+              <td><strong>Runde 6</strong></td>
+              <td><span class="badge-time">15:35–15:53</span></td>
+              <td><strong style="color:#6743ad">Team B vs. Team C</strong></td>
+              <td>Team A</td>
+              <td>Team D</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Stationen & Reflexion -->
+    <section class="panel">
+      <h2>Stationen &amp; Reflexionsfragen</h2>
+      <div class="station-grid">
+        <div class="station-card">
+          <h3>🎮 Station Switch (Retimed)</h3>
+          <p>Wechsel nach jeder Kurzrunde. Ergebnisse werden ins Turnierpult eingetragen.</p>
+          <div class="q-box">Reflexion: „Was hat dir nach einem verlorenen Punkt geholfen?“</div>
+        </div>
+        <div class="station-card">
+          <h3>🎮 Station PlayStation (Worms)</h3>
+          <p>Pass-the-Controller nach jedem Zug. Ein Tipp vor dem Zug gestattet, Entscheidung liegt beim Spieler.</p>
+          <div class="q-box">Reflexion: „Welcher Tipp war hilfreich? Wann wurde es zu viel?“</div>
+        </div>
+        <div class="station-card">
+          <h3>🥽 Station VR / Laptop (Hades II)</h3>
+          <p>1 Person mit Brille, 1 Person erklärt ruhig, Spielfläche freihalten. Wechsel alle 2 Min.</p>
+          <div class="q-box">Reflexion: „Wann wolltest du unbedingt weitermachen, und wann war es genug?“</div>
+        </div>
+        <div class="station-card">
+          <h3>🏎️ Station Mario Kart / Mario Party</h3>
+          <p>1 neue Person pro Team/Rennen. Zuschauende geben konstruktives Feedback.</p>
+          <div class="q-box">Reflexion: „Wie haben andere reagiert, wenn jemand überholt wurde oder zurückfiel?“</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Drei Fragen zum Schluss -->
+    <section class="panel">
+      <h2>Drei Fragen zum Schluss</h2>
+      <ul class="questions-list">
+        <li>1. Was hast du in diesen drei Stunden für dein Leben gelernt? In welcher Szene merkst du das?</li>
+        <li>2. War es auch toll, wenn etwas schiefging? Was machte den Unterschied?</li>
+        <li>3. Wie kannst du das konkret nutzen? („Nächstes Mal wenn ich..., dann...“)</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<dialog id="names"><form id="teamform"><h2>Teams benennen</h2><div id="namefields"></div><p class="err" id="nameError" role="alert"></p><div class="actions"><button class="sub" id="close" type="button">Abbrechen</button><button class="save" style="width:auto;margin:0">Namen speichern</button></div></form></dialog>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const template=document.documentElement.cloneNode(true);
+const letters=['A','B','C','D'], key='aachtal.switch.v1';
+const defaults=()=>({names:letters.map(l=>'Team '+l),rounds:[]});
+let state=defaults(),mode='rt',order=[],editing=null;
+
+// Tab Switcher
+$('tab-pult').onclick=()=>{
+  $('view-pult').hidden=false; $('view-regie').hidden=true;
+  $('tab-pult').classList.add('active'); $('tab-regie').classList.remove('active');
+  $('hero-title').textContent='Switch-Turnier';
+};
+$('tab-regie').onclick=()=>{
+  $('view-pult').hidden=true; $('view-regie').hidden=false;
+  $('tab-regie').classList.add('active'); $('tab-pult').classList.remove('active');
+  $('hero-title').textContent='Zeitplan & Regie';
+};
+
+// API / Database persistence
+async function readState(){
+  try {
+    const res = await fetch('/api/state');
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.names) {
+        state = data;
+        persistLocal();
+        renderAll();
+        return;
+      }
+    }
+  } catch(e) {
+    console.warn('API fetch failed, falling back to local storage', e);
+  }
+  const backup=document.querySelector('meta[name=snapshot]').content;
+  try{
+    const saved=localStorage.getItem(key);
+    state = saved?JSON.parse(saved):backup?JSON.parse(backup):defaults();
+  }catch{
+    $('storage').textContent='Browserspeicher nicht verfügbar.';
+    state = backup?JSON.parse(backup):defaults();
+  }
+  renderAll();
+}
+
+function persistLocal(){
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{}
+}
+
+async function persist(){
+  persistLocal();
+  try {
+    await fetch('/api/state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(state)
+    });
+  } catch(e) {
+    console.warn('API persist failed', e);
+  }
+}
+
+function renderAll(){
+  options();
+  setMode(mode);
+  renderRanking();
+  renderHistory();
+}
+
+function element(tag,cls,value){const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node}
+function action(label,handler,cls){const b=element('button',cls,label);b.type='button';b.onclick=handler;return b}
+function points(r){
+  if(r.game==='mk')return r.teams.map((_,i)=>3*(r.teams.length-1-i)/(r.teams.length-1));
+  return r.scores.map((n,i)=>n===r.scores[1-i]?1:n>r.scores[1-i]?3:0)
+}
+const fmt=n=>n.toLocaleString('de-CH',{maximumFractionDigits:2});
+
+function renderRanking(){
+  const rows=state.names.map((name,id)=>({id,name,total:0,n:0}));
+  state.rounds.forEach(r=>points(r).forEach((p,i)=>{rows[r.teams[i]].total+=p;rows[r.teams[i]].n++}));
+  const avg=r=>r.n?r.total/r.n:-1; rows.sort((a,b)=>avg(b)-avg(a)||a.id-b.id);
+  let last=-2,rank=0;
+  $('ranking').replaceChildren(...rows.map((r,i)=>{
+    if(avg(r)!==last)rank=i+1;last=avg(r);
+    const row=element('div','teamrow'), name=element('div','name',r.name),number=element('div','number',r.n?fmt(avg(r)):'–');
+    name.append(element('small','',r.n+' '+(r.n===1?'Einsatz':'Einsätze')+' · '+fmt(r.total)+' Pkt.'));number.append(element('small','',' Ø'));
+    row.append(element('div','rank',r.n?rank+'.':'–'),element('div','tile t'+letters[r.id].toLowerCase(),letters[r.id]),name,number);return row
+  }));
+}
+
+function renderHistory(){
+  $('count').textContent=state.rounds.length+' '+(state.rounds.length===1?'Ergebnis':'Ergebnisse');$('empty').hidden=!!state.rounds.length;
+  $('history').replaceChildren(...[...state.rounds].reverse().map(r=>{
+    const line=element('li'),summary=element('span');
+    const title=r.game==='rt'?'Retimed':'Mario Kart';
+    const result=r.game==='rt'?state.names[r.teams[0]]+' '+r.scores.join(' : ')+' '+state.names[r.teams[1]]:r.teams.map((id,i)=>(i+1)+'. '+state.names[id]).join(' · ');
+    summary.append(element('strong','',title),document.createElement('br'),document.createTextNode(result));
+    line.append(summary,action('Bearbeiten',()=>edit(r),'sub'));return line
+  }));
+}
+
+function options(){
+  for(const [id,fallback] of [['left','0'],['right','1']]){
+    const sel=$(id),v=sel.value||fallback;sel.replaceChildren(...state.names.map((name,i)=>new Option(name,i)));sel.value=v
+  }
+}
+
+function kartFields(){
+  $('choices').replaceChildren(...state.names.map((name,i)=>{const b=action(name,()=>{if(order.includes(i))order=order.filter(n=>n!==i);else order.push(i);$('error').textContent='';kartFields()},'pick');b.setAttribute('aria-pressed',String(order.includes(i)));return b}));
+  $('places').replaceChildren(...order.map((id,i)=>{const li=element('li');li.append(element('strong','',(i+1)+'.'),element('span','',state.names[id]));return li}));
+  $('kartRule').textContent=order.length>=2?'Punkte nach Platzierung: '+points({game:'mk',teams:order}).map(fmt).join(' / '):'Wähle zwei bis vier Teams.';
+}
+
+function setMode(m){
+  mode=m;$('duel').hidden=m!=='rt';$('kart').hidden=m!=='mk';for(const id of ['leftScore','rightScore'])$(id).disabled=m!=='rt';
+  ['rt','mk'].forEach(id=>$(id).setAttribute('aria-pressed',String(id===m)));$('error').textContent='';$('message').textContent='';kartFields()
+}
+
+function resetEditor(){
+  editing=null;$('editnote').hidden=true;$('rt').disabled=$('mk').disabled=false;order=[];$('leftScore').value=$('rightScore').value='';$('save').textContent='Ergebnis speichern';setMode(mode)
+}
+
+function edit(r){
+  editing=r.id;setMode(r.game);$('rt').disabled=r.game!=='rt';$('mk').disabled=r.game!=='mk';$('editnote').hidden=false;$('save').textContent='Änderung speichern';
+  if(mode==='rt'){[$('left').value,$('right').value]=r.teams;[$('leftScore').value,$('rightScore').value]=r.scores}else{order=r.teams.slice();kartFields()}
+  $('entry').scrollIntoView({block:'start',behavior:'smooth'})
+}
+
+$('cancelEdit').onclick=resetEditor;
+$('rt').onclick=()=>setMode('rt');$('mk').onclick=()=>setMode('mk');
+
+$('result').onsubmit=async e=>{
+  e.preventDefault();const teams=mode==='rt'?[+$('left').value,+$('right').value]:order.slice();
+  if(new Set(teams).size<2){$('error').textContent='Bitte zwei verschiedene Teams wählen.';return}
+  const r={id:editing||crypto.randomUUID(),game:mode,teams};if(mode==='rt')r.scores=[+$('leftScore').value,+$('rightScore').value];
+  const i=state.rounds.findIndex(x=>x.id===editing);if(i<0)state.rounds.push(r);else state.rounds[i]=r;
+  await persist();resetEditor();renderRanking();renderHistory();$('message').textContent=i<0?'Ergebnis eingetragen.':'Ergebnis aktualisiert.'
+};
+
+$('rename').onclick=()=>{
+  $('namefields').replaceChildren(...state.names.map((n,i)=>{const l=element('label','','Team '+letters[i]);const v=element('input');v.value=n;v.required=true;v.maxLength=32;l.append(v);return l}));$('nameError').textContent='';$('names').showModal()
+};
+
+$('close').onclick=()=>$('names').close();
+
+$('teamform').onsubmit=async e=>{
+  e.preventDefault();const names=[...$('namefields').querySelectorAll('input')].map(x=>x.value.trim());
+  if(names.some(n=>!n)||new Set(names.map(n=>n.toLowerCase())).size!==4){$('nameError').textContent='Gib jedem Team einen eigenen Namen.';return}
+  state.names=names;await persist();$('names').close();options();kartFields();renderRanking();renderHistory()
+};
+
+$('offline').onclick=()=>{
+  const copy=template.cloneNode(true);copy.querySelector('meta[name=snapshot]').setAttribute('content',JSON.stringify(state));
+  const url=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}));
+  const a=element('a');a.href=url;a.download='Aachtal-Turnierpult.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+};
+
+readState();
+</script></body></html>
